@@ -1,0 +1,439 @@
+    body {
+      background-image: url(../images/bg.png);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+
+    }
+
+    div.container {
+      width: 90%;
+      height: auto;
+      margin-top: 5%;
+      text-align: center;
+      border: 3px solid rgb(6, 6, 7);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgb(165, 165, 165);
+      margin-bottom: 40px;
+    }
+
+    div header {
+      width: 100%;
+      height: 140px;
+      text-align: center;
+      font-family: 'Times New Roman', Times, serif;
+      margin-top: 50px;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: rgb(254, 250, 250);
+      margin-top: 20px;
+      padding-top: 30px;
+      box-sizing: border-box;
+
+    }
+
+    div header h1 {
+      font-size: 42px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      animation: slideIn 1.2s ease-out;
+    }
+
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .container h1 {
+      animation: slideIn 2s ease-out;
+    }
+
+    div footer {
+      width: 100%;
+      height: 150px;
+      padding-top: 35px;
+      padding-bottom: 35px;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      margin-top: 20px;
+      margin-bottom: 20px;
+      color: rgb(209, 205, 205);
+      box-sizing: border-box;
+      line-height: 1.8;
+    }
+
+    #demo {
+      width: 80%;
+      height: 50%;
+      margin: auto;
+      margin-top: 20px;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    #demo .carousel-item img {
+      width: 100%;
+      height: 400px;
+      object-fit: contain;
+      border: none;
+      border-radius: 15px;
+      padding: 0;
+    }
+
+
+    #cartContainer {
+      width: 70%;
+      border: 2px solid black;
+      border-radius: 20px;
+      margin: auto;
+      margin-top: 20px;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+      box-shadow: 0 0 10px gray;
+    }
+
+    .myRow div {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .myRow div:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .myRow div img {
+      object-fit: contain;
+      border: none;
+      border-radius: 15px;
+      padding: 5px;
+      transition: transform 0.4s ease;
+      border: 1px solid black;
+    }
+
+    #paymentPage {
+      width: 40%;
+      margin: 20px auto;
+      padding: 25px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #aaa;
+      text-align: left;
+    }
+
+    #orderPlacedPage {
+      width: 50%;
+      margin: 20px auto;
+      padding: 25px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #aaa;
+      text-align: center;
+    }
+
+    #paymentSummary,
+    #orderDetails {
+      text-align: left;
+      padding: 10px;
+    }
+
+    #paymentPage button,
+    #orderPlacedPage button {
+      margin: 10px;
+      margin: auto;
+    }
+
+    .bold-hr {
+      height: 1px;
+      background-color: black;
+      border: none;
+    }
+
+    #cartContainer {
+      display: none;
+      width: 90%;
+      max-width: 1000px;
+      height: auto;
+      overflow-y: auto;
+      top: 70px;
+      right: 15px;
+      position: relative;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 2px 8px #aaa;
+      z-index: 1000;
+      box-sizing: border-box;
+      margin-bottom: 60px;
+    }
+
+    #cartItems {
+      max-height: 45vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 1000;
+    }
+
+    /* =========================
+   TABLETS: 768px–1024px
+   ========================= */
+
+    @media screen and (max-width: 1024px) {
+
+      div.container {
+        width: 95%;
+        margin-top: 3%;
+      }
+
+      div header h1 {
+        font-size: 36px;
+      }
+
+      #demo {
+        width: 90%;
+      }
+
+      #demo .carousel-item img {
+        height: 320px;
+      }
+
+      #cartContainer {
+        width: 95%;
+        right: auto;
+      }
+
+      #paymentPage {
+        width: 65%;
+        box-sizing: border-box;
+      }
+
+      #orderPlacedPage {
+        width: 70%;
+        box-sizing: border-box;
+      }
+    }
+
+    /* =========================
+   MOBILE PHONES: 767px
+ */
+
+    @media screen and (max-width: 767px) {
+
+      body {
+        background-attachment: scroll;
+        background-position: center;
+        background-size: cover;
+      }
+
+      div.container {
+        width: 100%;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        padding: 8px;
+        border-width: 2px;
+        border-radius: 12px;
+        box-sizing: border-box;
+      }
+
+      div header {
+        height: auto;
+        min-height: 100px;
+        margin-top: 10px;
+        padding: 20px 8px;
+      }
+
+      div header h1 {
+        font-size: 28px;
+        letter-spacing: 1px;
+        overflow-wrap: anywhere;
+      }
+
+      .container h1 {
+        font-size: 26px;
+      }
+
+      div footer {
+        height: auto;
+        min-height: 120px;
+        padding: 20px 10px;
+        overflow-wrap: anywhere;
+      }
+
+      /* Home page carousel */
+
+      #demo {
+        width: 100%;
+        height: auto;
+        margin-top: 15px;
+      }
+
+      #demo .carousel-item img {
+        width: 100%;
+        height: 220px;
+        object-fit: contain;
+      }
+
+      /* Product cards */
+
+      .myRow {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .myRow>div {
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+
+      .myRow div img {
+        max-width: 100%;
+        height: auto;
+        max-height: 160px;
+        object-fit: contain;
+      }
+
+      .myRow h4 {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+      }
+
+      /* Shopping cart */
+
+      #cartContainer {
+        width: 100%;
+        max-width: 100%;
+        margin: 15px auto;
+        padding: 10px;
+        top: 0;
+        right: auto;
+        position: relative;
+        border-radius: 10px;
+      }
+
+      #cartItems {
+        max-height: 50vh;
+        overflow-y: auto;
+        overflow-x: auto;
+      }
+
+      .close-btn {
+        top: 5px;
+        right: 5px;
+      }
+
+      /* Payment page */
+
+      #paymentPage {
+        width: 100%;
+        max-width: 100%;
+        margin: 15px auto;
+        padding: 15px;
+        box-sizing: border-box;
+      }
+
+      #paymentPage input,
+      #paymentPage select {
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+
+      /* Order confirmation */
+
+      #orderPlacedPage {
+        width: 100%;
+        max-width: 100%;
+        margin: 15px auto;
+        padding: 15px;
+        box-sizing: border-box;
+      }
+
+      #paymentSummary,
+      #orderDetails {
+        padding: 5px;
+        overflow-wrap: anywhere;
+      }
+
+      #paymentPage button,
+      #orderPlacedPage button {
+        margin: 8px auto;
+        max-width: 100%;
+      }
+
+      /* General heading sizes */
+
+      h2 {
+        font-size: 22px;
+      }
+
+      h3 {
+        font-size: 19px;
+      }
+
+      h4 {
+        font-size: 16px;
+      }
+
+      img {
+        max-width: 100%;
+      }
+    }
+
+
+    /* =========================
+   SMALL MOBILE: 400px
+   ========================= */
+
+    @media screen and (max-width: 400px) {
+
+      div.container {
+        padding: 5px;
+      }
+
+      div header h1 {
+        font-size: 23px;
+      }
+
+      .container h1 {
+        font-size: 22px;
+      }
+
+      #demo .carousel-item img {
+        height: 170px;
+      }
+
+      .myRow h4 {
+        font-size: 14px;
+      }
+
+      #cartContainer,
+      #paymentPage,
+      #orderPlacedPage {
+        padding: 8px;
+      }
+
+      button,
+      .btn {
+        font-size: 13px;
+      }
+
+      div footer {
+        padding: 15px 8px;
+        font-size: 13px;
+      }
+    }

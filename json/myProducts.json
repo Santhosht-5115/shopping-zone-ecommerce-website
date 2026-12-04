@@ -1,0 +1,269 @@
+[
+{
+"filter_id":1,
+"products":[{
+             "product_id":10,
+             "product_name":"Coat Suit",
+             "imgSrc":"../images/Coat.jpg",
+             "price":10000
+             },
+             {
+             "product_id":11,
+             "product_name":"Shirt",
+             "imgSrc":"../images/Shirt.jpg",
+             "price":1000
+             },
+             {
+             "product_id":12,
+             "product_name":"T Shirt",
+             "imgSrc":"../images/T shirt.jpg",
+             "price":800
+             },
+             {
+             "product_id":13,
+             "product_name":"Puma Hoodie",
+             "imgSrc":"../images/Hoodie.jpg",
+             "price":2000
+            },
+            {
+            "product_id":14,
+             "product_name":"Formal Pant",
+             "imgSrc":"../images/Pant.jpg",
+             "price":1500
+            },
+            {
+            "product_id":15,
+             "product_name":"Jacket",
+             "imgSrc":"../images/Jacket.jpg",
+             "price":10000
+            }]},
+            {
+
+    "filter_id":2,
+"products":
+            [{
+            "product_id":16,
+             "product_name":"Kids Jacket",
+             "imgSrc":"../images/Kids wear4.jpg",
+             "price":600
+
+            },
+            {
+            "product_id":17,
+             "product_name":"Tshirt and Pant",
+             "imgSrc":"../images/Kids wear3.jpg",
+             "price":900
+            },
+            {
+            "product_id":18,
+             "product_name":"Combo Dress",
+             "imgSrc":"../images/Kids wear2.jpg",
+             "price":800
+            },
+            {
+            "product_id":19,
+             "product_name":"Pink Top",
+             "imgSrc":"../images/Kids wear1.jpg",
+             "price":1000
+
+            },
+            {
+            "product_id":20,
+             "product_name":"Pink full hand T shirt",
+             "imgSrc":"../images/Kids wear6.jpg",
+             "price":500
+
+            },
+            {
+            "product_id":21,
+             "product_name":"Green Top",
+             "imgSrc":"../images/Kids wear5.jpg",
+             "price":10000
+            }]
+            },
+{
+    "filter_id":3,
+    "products":
+            [{
+            "product_id":22,
+             "product_name":"Iphone 17 Pro max",
+             "imgSrc":"../images/Iphone.jpg",
+             "price":200000
+
+            },
+            {
+            "product_id":23,
+             "product_name":"OnePlus Smart Phone",
+             "imgSrc":"../images/OnePlus.jpg",
+             "price":40000
+
+            },
+            {
+            "product_id":24,
+             "product_name":"Redmi Smart Phone",
+             "imgSrc":"../images/Redme.jpg",
+             "price":20000
+
+            },
+            {
+            "product_id":25,
+             "product_name":"Oppo X9 Pro",
+             "imgSrc":"../images/OnePlus.jpg",
+             "price":45000
+
+
+            },
+            {
+            "product_id":26,
+             "product_name":"Samsung Galaxy",
+             "imgSrc":"../images/Samsung.jpg",
+             "price":85000
+            },
+            {
+            "product_id":27,
+             "product_name":"Vivo Px ",
+             "imgSrc":"../images/OnePlus.jpg",
+             "price":60000
+
+            }]
+
+            },
+{
+    "filter_id":4,
+    "products":
+            [{
+            "product_id":28,
+             "product_name":"Fridge",
+             "imgSrc":"../images/Fridge.webp",
+             "price":40000
+             },
+             {
+            "product_id":29,
+             "product_name":"Samsung Tv",
+             "imgSrc":"../images/Tv.jpg",
+             "price":49999
+
+             },
+             {
+            "product_id":30,
+             "product_name":"Washing Machine",
+             "imgSrc":"../images/Washing Machine.webp",
+             "price":45000
+
+             },
+             {
+            "product_id":31,
+             "product_name":"Gas Stove",
+             "imgSrc":"../images/Gas Stove.webp",
+             "price":7000
+
+             },
+             {
+            "product_id":32,
+             "product_name":"Iron Box",
+             "imgSrc":"../images/Ironbox.jpeg",
+             "price":2000
+
+             },
+             {
+                "product_id":33,
+             "product_name":"Cooker",
+             "imgSrc":"../images/Cooker.webp",
+             "price":200000
+
+             }]
+            },
+{
+    "filter_id":5,
+    "products":
+            [{
+            "product_id":34,
+             "product_name":"Boat HeadPhone",
+             "imgSrc":"../images/HeadPhone.jpg",
+             "price":3000
+             },
+             {
+            "product_id":35,
+             "product_name":"KeyBoard and Mouse",
+             "imgSrc":"../images/KeyboardMouse.jpg",
+             "price":4999
+
+             },
+             {
+            "product_id":36,
+             "product_name":"Boat Bluetooth Speaker",
+             "imgSrc":"../images/Bluetooth Speaker.jpg",
+             "price":3999
+
+             },
+             {
+            "product_id":37,
+             "product_name":"64GB Pendrive",
+             "imgSrc":"../images/Pendrive.jpg",
+             "price":7000
+
+             },
+             {
+            "product_id":38,
+             "product_name":"Canon Camera",
+             "imgSrc":"../images/Camera.jpg",
+             "price":125000
+
+             },
+             {
+                "product_id":39,
+             "product_name":"Smart Watch",
+             "imgSrc":"../images/Smart Watch.jpg",
+             "price":5500
+
+             }]
+            },
+    {
+    "filter_id":6,
+    "products":
+            [{
+            "product_id":40,
+             "product_name":"Harry Potter Book",
+             "imgSrc":"../images/HarryPotterBook.webp",
+             "price":1999
+             },
+             {
+            "product_id":41,
+             "product_name":"The Jungle Book",
+             "imgSrc":"../images/The Jungle Book.webp",
+             "price":2999
+
+             },
+             {
+            "product_id":42,
+             "product_name":"Scientists and Inventors",
+             "imgSrc":"../images/s.jpg",
+             "price":4500
+
+             },
+             {
+            "product_id":43,
+             "product_name":"Bhagavad Gita",
+             "imgSrc":"../images/Bhagavad Gita Book.jpg",
+             "price":7000
+
+             },
+             {
+            "product_id":44,
+             "product_name":"Gandhi Autobiography",
+             "imgSrc":"../images/Gandhi book.jpg",
+             "price":2000
+
+             },
+             {
+                "product_id":45,
+             "product_name":"A Man called Ove",
+             "imgSrc":"../images/A Man called ove.jpg",
+             "price":3000
+
+             }]
+
+
+            }
+]
+            
