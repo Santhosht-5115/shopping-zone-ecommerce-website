@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Zone</title>
+  <link rel="icon" type="image/png" href="../images/icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+  <!-- jQuery library -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+
+  <!-- Popper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+
+  <!-- Latest compiled JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- Shopping Cart -->
+  <div id="cartContainer">
+
+    <div class="cart-header">
+      <h2>
+        <i class="bi bi-cart3"></i>
+        Shopping Cart
+      </h2>
+
+      <button type="button" class="btn btn-danger close-btn" onclick="closeCart()" style="text-align: right;">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <hr class="bold-hr">
+
+    <h5 id="welcomeMessage"></h5>
+
+    <!-- Products are displayed here -->
+    <div id="cartItems">
+      <p class="empty-cart">Your cart is empty!</p>
+    </div>
+
+    <hr class="bold-hr">
+
+    <div class="cart-total">
+      <h3 id="grandTotal">Total: ₹0</h3>
+    </div>
+
+    <div class="cart-actions">
+
+      <button type="button" class="btn btn-outline-primary" onclick="continueShopping()">
+        <i class="bi bi-arrow-left"></i>
+        Continue Shopping
+      </button>
+
+      <button type="button" class="btn btn-success" id="buyNowButton" onclick="buyProducts()">
+        <i class="bi bi-bag-check"></i>
+        Buy Now
+      </button>
+
+    </div>
+
+  </div>
+
+
+<!-- Payment Page -->
+<div id="paymentPage" style="display:none;">
+
+    <h2 style="text-align: center;">Payment Page</h2>
+
+    <!-- Order Summary -->
+    <h4>Order Summary</h4>
+    <div id="paymentSummary"></div>
+
+    <h3 id="paymentTotal">Total Amount: ₹0</h3>
+
+    <hr>
+
+    <!-- Delivery Address -->
+<div id="deliveryAddress" class="payment-form">
+
+    <h4 style="text-align: center;">
+        <i class="bi bi-geo-alt"></i> Delivery Address
+    </h4>
+
+    <div class="form-group">
+        <label for="customerName">Full Name</label>
+        <input type="text" id="customerName" class="form-control"
+            placeholder="Enter your full name" required>
+    </div>
+
+    <div class="form-group">
+        <label for="mobileNumber">Mobile Number</label>
+        <input type="tel" id="mobileNumber" class="form-control"
+            placeholder="Enter 10-digit mobile number"
+            maxlength="10" pattern="[0-9]{10}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="houseAddress">House / Flat Number</label>
+        <input type="text" id="houseAddress" class="form-control"
+            placeholder="Enter house or flat number" required>
+    </div>
+
+    <div class="form-group">
+        <label for="streetAddress">Street / Area</label>
+        <input type="text" id="streetAddress" class="form-control"
+            placeholder="Enter street or area" required>
+    </div>
+
+    <div class="form-group">
+        <label for="city">City</label>
+        <input type="text" id="city" class="form-control"
+            placeholder="Enter your city" required>
+    </div>
+
+    <div class="form-group">
+        <label for="state">State</label>
+        <input type="text" id="state" class="form-control"
+            placeholder="Enter your state" required>
+    </div>
+
+    <div class="form-group">
+        <label for="pincode">PIN Code</label>
+        <input type="text" id="pincode" class="form-control"
+            placeholder="Enter 6-digit PIN code"
+            maxlength="6" pattern="[0-9]{6}" required>
+    </div>
+
+</div>
+
+<hr>
+
+    <h4 style="text-align: center;">Select Payment Method</h4>
+
+    <div class="payment-options">
+
+      <label>
+        <input type="radio" name="paymentMethod" value="UPI" onchange="showPaymentFields()" checked>
+        UPI
+      </label>
+
+      <label>
+        <input type="radio" name="paymentMethod" value="Card" onchange="showPaymentFields()">
+        Credit / Debit Card
+      </label>
+
+      <label>
+        <input type="radio" name="paymentMethod" value="COD" onchange="showPaymentFields()">
+        Cash on Delivery
+      </label>
+
+    </div>
+
+    <!-- UPI Details -->
+    <div id="upiFields" class="payment-form">
+
+      <h5>UPI Payment</h5>
+
+      <label for="upiId" style="text-align: left;">Enter UPI ID</label>
+
+      <input type="text" id="upiId" class="form-control" placeholder="example@upi">
+
+      <small>Sample UPI ID: santhosh@upi</small>
+
+    </div>
+
+    <!-- Card Details -->
+    <div id="cardFields" class="payment-form" style="display:none;">
+
+      <h5>Credit / Debit Card Details</h5>
+
+      <label for="cardName" style="text-align: left;">Cardholder Name</label>
+
+      <input type="text" id="cardName" class="form-control" placeholder="Name on card">
+
+      <label for="cardNumber" style="text-align: left;">Card Number</label>
+
+      <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19"
+        inputmode="numeric">
+
+      <div class="card-row">
+
+        <div>
+          <label for="expiry" style="text-align: left;">Expiry Date</label>
+
+          <input type="month" id="expiry" class="form-control">
+        </div>
+
+        <div>
+          <label for="cvv" style="text-align: left;">CVV</label>
+
+          <input type="password" id="cvv" class="form-control" placeholder="123" maxlength="4" inputmode="numeric">
+        </div>
+
+      </div>
+
+
+
+    </div>
+
+    <!-- Cash on Delivery -->
+    <div id="codFields" class="payment-form" style="display:none;">
+
+      <h5>Cash on Delivery</h5>
+
+      <p>You can pay when your order is delivered.</p>
+
+    </div>
+
+    <button class="btn btn-success" onclick="completePayment()">
+      Pay Now
+    </button>
+
+    <button class="btn btn-secondary" onclick="backToCart()">
+      Back to Cart
+    </button>
+  </div>
+
+
+
+  <!-- Order Placed Page -->
+  <div id="orderPlacedPage" style="display:none;">
+
+    <h2 style="color:rgb(3, 198, 3);">✓<br> Order Placed Successfully!</h2>
+
+    <h4 id="orderWelcome"></h4>
+
+    <p>Thank you for shopping with Shopping Zone!</p>
+
+    <hr>
+
+    <h4>Order Details</h4>
+
+    <div id="orderDetails" style="text-align: center;"></div>
+
+    <h3 id="orderTotal"></h3>
+
+    <h4 id="orderPaymentMethod"></h4>
+
+    <p>Your order has been confirmed.</p>
+
+    <button class="btn btn-primary" onclick="continueShopping()">
+      Continue Shopping
+    </button>
+
+  </div>
+
+
+  <div class="container">
+    <header>
+      <h1><i class="bi bi-cart3"></i> Shopping Zone</h1>
+      <em style="color: rgb(196, 195, 195);">Your Style, Your Choice - Everything You Need, All in One Place!</em>
+    </header>
+    <nav class="navbar bg-dark navbar-expand-md navbar-dark sticky-top" style="margin: 0; z-index: 3;">
+
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavBar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="collapsibleNavBar">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link btn btn-dark" role="button" onclick="showHome()">
+              <h5><i class="bi bi-house"></i> HOME </h5>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-dark" role="button" onclick="displayItems(4)">HOME & KITCHEN APPLIANCES</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link btn btn-dark dropdown-toggle" role="button" data-toggle="dropdown">CLOTHING</a>
+            <div class="dropdown-menu">
+              <a class="dropdown-item" role="button" onclick="displayItems(1)">MEN'S WEAR</a>
+              <a class="dropdown-item" role="button" onclick="displayItems(2)">KID'S WEAR</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-dark" role="button" onclick="displayItems(3)">SMART PHONES</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-dark" role="button" onclick="displayItems(5)">ELECTRONICS</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-dark" role="button" onclick="displayItems(6)">BOOKS</a>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="btn btn-success ml-2 mt-1" onclick="openCart()">
+              <i class="bi bi-cart3"></i>
+              View Cart
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div id="cartContainer" style="display:none;"></div>
+
+    <div id="demo" class="carousel slide" data-ride="carousel">
+
+      <!-- Indicators -->
+      <ul class="carousel-indicators">
+        <li data-target="#demo" data-slide-to="0" class="active"></li>
+        <li data-target="#demo" data-slide-to="1"></li>
+        <li data-target="#demo" data-slide-to="2"></li>
+        <li data-target="#demo" data-slide-to="3"></li>
+        <li data-target="#demo" data-slide-to="4"></li>
+        <li data-target="#demo" data-slide-to="5"></li>
+      </ul>
+
+      <!-- The slideshow -->
+      <div class="carousel-inner">
+
+        <div class="carousel-item active">
+          <span>
+            <h5 style="padding-top: 15px; font-family:Georgia, 'Times New Roman', Times, serif;">HOME AND KITCHEN
+              APPLIANCES</h5>
+          </span><br>
+
+          <img src="../images/Home appliances.png">
+
+        </div>
+
+        <div class="carousel-item ">
+          <span>
+            <h5 style="padding-top: 15px; font-family:Georgia, 'Times New Roman', Times, serif;">FASHION</h5>
+          </span><br>
+
+          <img src="../images/clothes.png">
+        </div>
+
+        <div class="carousel-item ">
+          <span>
+            <h5 style="padding-top: 15px; font-family:Georgia, 'Times New Roman', Times, serif;">ELECTRONICS</h5>
+          </span><br>
+
+          <img src="../images/Electronics.png">
+
+        </div>
+
+        <div class="carousel-item ">
+          <span>
+            <h5 style="padding-top: 15px; font-family:Georgia, 'Times New Roman', Times, serif;">SMART PHONES</h5>
+          </span><br>
+
+          <img src="../images/Mobiles.png">
+
+        </div>
+
+        <div class="carousel-item ">
+          <span>
+            <h5 style="padding-top: 15px; font-family:Georgia, 'Times New Roman', Times, serif;">BOOKS</h5>
+          </span><br>
+
+          <img src="../images/books.png">
+
+        </div>
+
+
+      </div>
+
+      <!-- Left and right controls -->
+      <a class="carousel-control-prev" href="#demo" data-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </a>
+      <a class="carousel-control-next" href="#demo" data-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </a>
+
+    </div>
+
+    <div class="myRow"></div>
+    <footer>
+      Follow Us: Facebook <a href="https://www.facebook.com/" class="social-icon"><i class="bi bi-facebook"></i></a> |
+
+      Instagram <a href="https://www.instagram.com/" class="social-icon"><i class="bi bi-instagram"></i></a> |
+      X <a href="https://x.com/" class="social-icon"><i class="bi bi-twitter-x"></i></a> |
+      YouTube <a href="https://www.youtube.com" class="social-icon"><i class="bi bi-youtube"></i></a> |
+      <br>
+      Email:shoppingzone@gmail.com<br>
+      © 2026 Shopping Zone. All Rights Reserved. Privacy Policy | Terms & Conditions
+
+    </footer>
+  </div>
+
+
+
+  <script src="../javascript/display.js"></script>
+</body>
+
+</html>
