@@ -24,52 +24,6 @@
 
 <body>
 
-  <!-- Shopping Cart -->
-  <div id="cartContainer">
-
-    <div class="cart-header">
-      <h2>
-        <i class="bi bi-cart3"></i>
-        Shopping Cart
-      </h2>
-
-      <button type="button" class="btn btn-danger close-btn" onclick="closeCart()" style="text-align: right;">
-        <i class="bi bi-x-lg"></i>
-      </button>
-    </div>
-
-    <hr class="bold-hr">
-
-    <h5 id="welcomeMessage"></h5>
-
-    <!-- Products are displayed here -->
-    <div id="cartItems">
-      <p class="empty-cart">Your cart is empty!</p>
-    </div>
-
-    <hr class="bold-hr">
-
-    <div class="cart-total">
-      <h3 id="grandTotal">Total: ₹0</h3>
-    </div>
-
-    <div class="cart-actions">
-
-      <button type="button" class="btn btn-outline-primary" onclick="continueShopping()">
-        <i class="bi bi-arrow-left"></i>
-        Continue Shopping
-      </button>
-
-      <button type="button" class="btn btn-success" id="buyNowButton" onclick="buyProducts()">
-        <i class="bi bi-bag-check"></i>
-        Buy Now
-      </button>
-
-    </div>
-
-  </div>
-
-
 <!-- Payment Page -->
 <div id="paymentPage" style="display:none;">
 
@@ -300,7 +254,50 @@
       </div>
     </nav>
 
-    <div id="cartContainer" style="display:none;"></div>
+      <!-- Shopping Cart -->
+      <div id="cartContainer">
+    
+        <div class="cart-header">
+          <h2>
+            <i class="bi bi-cart3"></i>
+            Shopping Cart
+          </h2>
+    
+          <button type="button" class="btn btn-danger close-btn" onclick="closeCart()" style="text-align: right;">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+    
+        <hr class="bold-hr">
+    
+        <h5 id="welcomeMessage"></h5>
+    
+        <!-- Products are displayed here -->
+        <div id="cartItems">
+          <p class="empty-cart">Your cart is empty!</p>
+        </div>
+    
+        <hr class="bold-hr">
+    
+        <div class="cart-total">
+          <h3 id="grandTotal">Total: ₹0</h3>
+        </div>
+    
+        <div class="cart-actions">
+    
+          <button type="button" class="btn btn-outline-primary" onclick="continueShopping()">
+            <i class="bi bi-arrow-left"></i>
+            Continue Shopping
+          </button>
+    
+          <button type="button" class="btn btn-success" id="buyNowButton" onclick="buyProducts()">
+            <i class="bi bi-bag-check"></i>
+            Buy Now
+          </button>
+    
+        </div>
+    
+      </div>
 
     <div id="demo" class="carousel slide" data-ride="carousel">
 

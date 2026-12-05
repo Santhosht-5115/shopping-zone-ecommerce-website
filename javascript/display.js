@@ -1,95 +1,122 @@
-/*Flexbox of products */
+/* Flexbox of Products */
 
 function displayItems(filter_id) {
     document.getElementById("demo").style.display = "none";
 
-    fetch("../json/myProducts.json").then((response) =>
-        response.json()
-    ).then((myObject) => {
-        for (let k in myObject) {
-            if (myObject[k].filter_id === filter_id) {
-                let arr = myObject[k].products;
+    fetch("../json/myProducts.json")
+        .then((response) => response.json())
+        .then((myObject) => {
+            for (let k in myObject) {
+                if (myObject[k].filter_id === filter_id) {
+                    let arr = myObject[k].products;
+                    let productHTML = "";
 
-                let productHTML = "";
-
-                for (let j in arr) {
-                    productHTML += displayProduct(arr[j]);
-                }
-
-                let myRow = document.querySelectorAll(".myRow");
-
-                for (let o in myRow) {
-                    myRow[o].innerHTML = "";
-                }
-
-                document.querySelectorAll(".myRow")[0].innerHTML = productHTML;
-
-                document.querySelectorAll(".myRow")[0].style.display = "flex";
-                document.querySelectorAll(".myRow")[0].style.flexDirection = "row";
-                document.querySelectorAll(".myRow")[0].style.justifyContent = "space-around";
-                document.querySelectorAll(".myRow")[0].style.alignContent = "space-around";
-                document.querySelectorAll(".myRow")[0].style.flexWrap = "wrap";
-                document.querySelectorAll(".myRow")[0].style.padding = "10px";
-                document.querySelectorAll(".myRow")[0].style.paddingTop = "0px";
-                document.querySelectorAll(".myRow")[0].style.height = "auto";
-
-                let myBlocks = document.querySelectorAll(".myRow div");
-
-                for (let i in myBlocks) {
-                    if (typeof (myBlocks[i]) === "object" && myBlocks[i] !== undefined) {
-                        myBlocks[i].style.width = "300px";
-                        myBlocks[i].style.height = "350px";
-                        myBlocks[i].style.textAlign = "center";
-                        myBlocks[i].style.borderRadius = "3%";
-                        myBlocks[i].style.border = "2px solid black";
-                        myBlocks[i].style.marginTop = "20px";
-                        myBlocks[i].style.boxShadow = "0 0 10px black";
-                        myBlocks[i].style.backgroundImage = "linear-gradient(to bottom right, rgb(249, 248, 248), rgb(251, 236, 164), rgb(247, 221, 151))";
-
+                    for (let j in arr) {
+                        productHTML += displayProduct(arr[j]);
                     }
-                }
 
-                let myImages = document.querySelectorAll(".myRow img");
+                    let myRow = document.querySelectorAll(".myRow");
 
-                for (let m in myImages) {
-                    if (typeof (myImages[m]) === "object" && myImages[m] !== undefined) {
-                        myImages[m].style.width = "180px";
-                        myImages[m].style.height = "180px";
-                        myImages[m].style.objectFit = "cover";
+                    for (let o in myRow) {
+                        myRow[o].innerHTML = "";
                     }
-                }
 
-                let mySpan = document.querySelectorAll(".myRow span");
+                    document.querySelectorAll(".myRow")[0].innerHTML =
+                        productHTML;
 
-                for (let n in mySpan) {
-                    if (typeof (mySpan[n]) === "object" && mySpan[n] !== undefined) {
-                        mySpan[n].style.float = "center";
-                        mySpan[n].style.color = " #198754";
-                        mySpan[n].style.fontSize = "larger";
-                        mySpan[n].style.fontWeight = "bold";
-                        mySpan[n].style.margin = " auto auto 10px auto";
+                    document.querySelectorAll(".myRow")[0].style.display =
+                        "flex";
+                    document.querySelectorAll(".myRow")[0].style.flexDirection =
+                        "row";
+                    document.querySelectorAll(".myRow")[0].style.justifyContent =
+                        "space-around";
+                    document.querySelectorAll(".myRow")[0].style.alignContent =
+                        "space-around";
+                    document.querySelectorAll(".myRow")[0].style.flexWrap =
+                        "wrap";
+                    document.querySelectorAll(".myRow")[0].style.padding =
+                        "10px";
+                    document.querySelectorAll(".myRow")[0].style.paddingTop =
+                        "0px";
+                    document.querySelectorAll(".myRow")[0].style.height =
+                        "auto";
+
+                    let myBlocks =
+                        document.querySelectorAll(".myRow div");
+
+                    for (let i in myBlocks) {
+                        if (
+                            typeof myBlocks[i] === "object" &&
+                            myBlocks[i] !== undefined
+                        ) {
+                            myBlocks[i].style.width = "300px";
+                            myBlocks[i].style.height = "350px";
+                            myBlocks[i].style.textAlign = "center";
+                            myBlocks[i].style.borderRadius = "3%";
+                            myBlocks[i].style.border = "2px solid black";
+                            myBlocks[i].style.marginTop = "20px";
+                            myBlocks[i].style.boxShadow = "0 0 10px black";
+                            myBlocks[i].style.backgroundImage =
+                                "linear-gradient(to bottom right, rgb(249, 248, 248), rgb(251, 236, 164), rgb(247, 221, 151))";
+                        }
                     }
-                }
 
-                let myCartButton = document.querySelectorAll(".myRow button");
+                    let myImages =
+                        document.querySelectorAll(".myRow img");
 
-                for (let j in myCartButton) {
-                    if (typeof (myCartButton[j]) === "object" && myCartButton[j] !== undefined) {
-                        myCartButton[j].style.borderRadius = "20px";
-                        myCartButton[j].style.backgroundColor = "yellow";
-                        myCartButton[j].style.color = "black";
-                        myCartButton[j].style.margin = "10px auto auto auto";
+                    for (let m in myImages) {
+                        if (
+                            typeof myImages[m] === "object" &&
+                            myImages[m] !== undefined
+                        ) {
+                            myImages[m].style.width = "180px";
+                            myImages[m].style.height = "180px";
+                            myImages[m].style.objectFit = "cover";
+                        }
+                    }
+
+                    let mySpan =
+                        document.querySelectorAll(".myRow span");
+
+                    for (let n in mySpan) {
+                        if (
+                            typeof mySpan[n] === "object" &&
+                            mySpan[n] !== undefined
+                        ) {
+                            mySpan[n].style.float = "center";
+                            mySpan[n].style.color = "#198754";
+                            mySpan[n].style.fontSize = "larger";
+                            mySpan[n].style.fontWeight = "bold";
+                            mySpan[n].style.margin =
+                                "auto auto 10px auto";
+                        }
+                    }
+
+                    let myCartButton =
+                        document.querySelectorAll(".myRow button");
+
+                    for (let j in myCartButton) {
+                        if (
+                            typeof myCartButton[j] === "object" &&
+                            myCartButton[j] !== undefined
+                        ) {
+                            myCartButton[j].style.borderRadius = "20px";
+                            myCartButton[j].style.backgroundColor = "yellow";
+                            myCartButton[j].style.color = "black";
+                            myCartButton[j].style.margin =
+                                "10px auto auto auto";
+                        }
                     }
                 }
             }
-        }
-    })
+        })
         .catch((error) => {
             console.log("Error loading products:", error);
         });
 }
 
-/*Return to Home Page*/
+
+/* Return to Home Page */
 
 function showHome() {
     document.getElementById("demo").style.display = "block";
@@ -97,24 +124,34 @@ function showHome() {
     let myRow = document.querySelectorAll(".myRow");
 
     for (let o in myRow) {
-        if (typeof (myRow[o]) === "object" && myRow[o] !== undefined) {
+        if (
+            typeof myRow[o] === "object" &&
+            myRow[o] !== undefined
+        ) {
             myRow[o].innerHTML = "";
             myRow[o].style.display = "none";
         }
     }
 }
 
-/*Display Flexbox*/
+
+/* Display Product */
 
 function displayProduct(product) {
     return `
         <div id="p${product.product_id}">
             <h4>${product.product_name}</h4>
+
             <img src="${product.imgSrc}">
+
             <br>
+
             <hr class="bold-hr">
+
             <span>₹${product.price}</span>
+
             <br>
+
             <button class="float-center btn btn-info"
                 onclick="addToCart(${product.product_id}, '${product.product_name}', '${product.imgSrc}', ${product.price})">
                 Add to Cart
@@ -124,11 +161,12 @@ function displayProduct(product) {
 }
 
 
-
-
+/* Shopping Cart */
 
 let cart = [];
 
+
+/* Add Product to Cart */
 
 function addToCart(id, name, image, price) {
     let username = getCookie("username");
@@ -148,12 +186,13 @@ function addToCart(id, name, image, price) {
     document.getElementById("welcomeMessage").innerHTML =
         "Welcome, " + username + "!";
 
-    let existingProduct = cart.find(product => product.id === id);
+    let existingProduct = cart.find(
+        product => product.id === id
+    );
 
     if (existingProduct) {
         existingProduct.quantity++;
-    }
-    else {
+    } else {
         cart.push({
             id: id,
             name: name,
@@ -164,22 +203,26 @@ function addToCart(id, name, image, price) {
     }
 
     window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-});
-    saveCart();
+        top: 0,
+        behavior: "smooth"
+    });
 
+    saveCart();
     displayCart();
 }
 
 
-
+/* Display Cart Items */
 
 function displayCart() {
-    let cartContainer = document.getElementById("cartContainer");
-    let cartItems = document.getElementById("cartItems");
+    let cartContainer =
+        document.getElementById("cartContainer");
+
+    let cartItems =
+        document.getElementById("cartItems");
 
     cartContainer.style.display = "block";
+
     cartItems.style.display = "flex";
     cartItems.style.flexDirection = "column";
     cartItems.style.gap = "10px";
@@ -190,7 +233,9 @@ function displayCart() {
     for (let i in cart) {
         let product = cart[i];
 
-        let itemTotal = product.price * product.quantity;
+        let itemTotal =
+            product.price * product.quantity;
+
         total += itemTotal;
 
         cartHTML += `
@@ -205,6 +250,7 @@ function displayCart() {
                 margin:5px;
                 gap:10px;
             ">
+
                 <img src="${product.image}"
                      style="width:100px;height:100px;object-fit:contain;">
 
@@ -214,12 +260,18 @@ function displayCart() {
 
                 <div>
                     <button class="btn btn-secondary"
-                        onclick="changeQuantity(${product.id}, -1)">-</button>
+                        onclick="changeQuantity(${product.id}, -1)">
+                        -
+                    </button>
 
-                    <span style="margin:10px;">${product.quantity}</span>
+                    <span style="margin:10px;">
+                        ${product.quantity}
+                    </span>
 
                     <button class="btn btn-secondary"
-                        onclick="changeQuantity(${product.id}, 1)">+</button>
+                        onclick="changeQuantity(${product.id}, 1)">
+                        +
+                    </button>
                 </div>
 
                 <p>Subtotal: ₹${itemTotal}</p>
@@ -228,24 +280,33 @@ function displayCart() {
                     onclick="removeFromCart(${product.id})">
                     Remove
                 </button>
+
             </div>
         `;
     }
 
-    cartItems.innerHTML = cartHTML;
+    cartItems.innerHTML =
+        cartHTML || '<p class="empty-cart">Your cart is empty!</p>';
 
     document.getElementById("grandTotal").innerHTML =
         "Total: ₹" + total;
 }
 
+
+/* Change Product Quantity */
+
 function changeQuantity(id, change) {
-    let product = cart.find(product => product.id === id);
+    let product = cart.find(
+        product => product.id === id
+    );
 
     if (product) {
         product.quantity += change;
 
         if (product.quantity <= 0) {
-            cart = cart.filter(product => product.id !== id);
+            cart = cart.filter(
+                product => product.id !== id
+            );
         }
     }
 
@@ -253,12 +314,20 @@ function changeQuantity(id, change) {
     displayCart();
 }
 
+
+/* Remove Product from Cart */
+
 function removeFromCart(id) {
-    cart = cart.filter(product => product.id !== id);
+    cart = cart.filter(
+        product => product.id !== id
+    );
 
     saveCart();
     displayCart();
 }
+
+
+/* Buy Products */
 
 function buyProducts() {
     if (cart.length === 0) {
@@ -266,9 +335,11 @@ function buyProducts() {
         return;
     }
 
-    document.getElementById("cartContainer").style.display = "none";
+    document.getElementById("cartContainer").style.display =
+        "none";
 
-    document.getElementById("paymentPage").style.display = "block";
+    document.getElementById("paymentPage").style.display =
+        "block";
 
     let username = getCookie("username");
 
@@ -282,7 +353,8 @@ function buyProducts() {
     for (let i in cart) {
         let product = cart[i];
 
-        let subtotal = product.price * product.quantity;
+        let subtotal =
+            product.price * product.quantity;
 
         total += subtotal;
 
@@ -295,11 +367,15 @@ function buyProducts() {
         `;
     }
 
-    document.getElementById("paymentSummary").innerHTML = summary;
+    document.getElementById("paymentSummary").innerHTML =
+        summary;
 
     document.getElementById("paymentTotal").innerHTML =
         "Total Amount: ₹" + total;
 }
+
+
+/* Complete Payment */
 
 function completePayment() {
     if (cart.length === 0) {
@@ -330,7 +406,8 @@ function completePayment() {
     for (let i in cart) {
         let product = cart[i];
 
-        let subtotal = product.price * product.quantity;
+        let subtotal =
+            product.price * product.quantity;
 
         total += subtotal;
 
@@ -344,15 +421,18 @@ function completePayment() {
     }
 
     // Hide payment page
-    document.getElementById("paymentPage").style.display = "none";
+    document.getElementById("paymentPage").style.display =
+        "none";
 
     // Show order placed page
-    document.getElementById("orderPlacedPage").style.display = "block";
+    document.getElementById("orderPlacedPage").style.display =
+        "block";
 
     document.getElementById("orderWelcome").innerHTML =
         "Thankyou, " + username + "!";
 
-    document.getElementById("orderDetails").innerHTML = orderHTML;
+    document.getElementById("orderDetails").innerHTML =
+        orderHTML;
 
     document.getElementById("orderTotal").innerHTML =
         "Total Paid: ₹" + total;
@@ -365,31 +445,25 @@ function completePayment() {
 
     document.getElementById("cartItems").innerHTML = "";
 
-    document.getElementById("grandTotal").innerHTML = "Total: ₹0";
+    document.getElementById("grandTotal").innerHTML =
+        "Total: ₹0";
 
-    cart = [];
     localStorage.removeItem("shoppingCart");
 }
 
+
+/* Back to Cart */
+
 function backToCart() {
-    document.getElementById("paymentPage").style.display = "none";
+    document.getElementById("paymentPage").style.display =
+        "none";
 
-    document.getElementById("cartContainer").style.display = "block";
+    document.getElementById("cartContainer").style.display =
+        "block";
 }
 
-function continueShopping() {
-    document.getElementById("orderPlacedPage").style.display = "none";
 
-    document.getElementById("demo").style.display = "block";
-
-    let myRow = document.querySelectorAll(".myRow");
-
-    for (let i = 0; i < myRow.length; i++) {
-        myRow[i].innerHTML = "";
-        myRow[i].style.display = "none";
-    }
-}
-
+/* Display Payment Fields */
 
 function showPaymentFields() {
     let method = document.querySelector(
@@ -397,61 +471,69 @@ function showPaymentFields() {
     ).value;
 
     // Hide all payment sections first
-    document.getElementById("upiFields").style.display = "none";
-    document.getElementById("cardFields").style.display = "none";
-    document.getElementById("codFields").style.display = "none";
+    document.getElementById("upiFields").style.display =
+        "none";
+
+    document.getElementById("cardFields").style.display =
+        "none";
+
+    document.getElementById("codFields").style.display =
+        "none";
 
     // Show the selected payment section
     if (method === "UPI") {
-        document.getElementById("upiFields").style.display = "block";
-    }
-    else if (method === "Card") {
-        document.getElementById("cardFields").style.display = "block";
-    }
-    else if (method === "COD") {
-        document.getElementById("codFields").style.display = "block";
+        document.getElementById("upiFields").style.display =
+            "block";
+    } else if (method === "Card") {
+        document.getElementById("cardFields").style.display =
+            "block";
+    } else if (method === "COD") {
+        document.getElementById("codFields").style.display =
+            "block";
     }
 }
 
 
-
-/*Cookies */
+/* Cookies */
 
 function setCookie(cname, cvalue) {
-    let myCookie = cname + "=" + cvalue
+    let myCookie = cname + "=" + cvalue;
 
-    let d = new Date()
+    let d = new Date();
 
-    d.setMinutes(d.getMinutes() + 5)
+    d.setMinutes(d.getMinutes() + 5);
 
-    document.cookie = myCookie + ";expires=" + d.toUTCString() + ";path=/"
-
+    document.cookie =
+        myCookie + ";expires=" + d.toUTCString() + ";path=/";
 }
+
 
 function getCookie(cname) {
-    let myCookie = cname + "="
+    let myCookie = cname + "=";
 
-    let allCookies = decodeURIComponent(document.cookie)
+    let allCookies = decodeURIComponent(document.cookie);
 
-    let cookieArray = allCookies.split(";")
+    let cookieArray = allCookies.split(";");
 
     for (let k = 0; k < cookieArray.length; k++) {
-        if (cookieArray[k].indexOf(myCookie) != -1) {
-            let cvalue = cookieArray[k].substring(cookieArray[k].indexOf("=") + 1)
+        if (cookieArray[k].indexOf(myCookie) !== -1) {
+            let cvalue = cookieArray[k].substring(
+                cookieArray[k].indexOf("=") + 1
+            );
 
             if (cvalue === "") {
-                continue
+                continue;
+            } else {
+                return cvalue;
             }
-            else {
-                return cvalue
-            }
-
         }
     }
-    return ""
+
+    return "";
 }
 
 
+/* Save Cart to Local Storage */
 
 function saveCart() {
     let username = getCookie("username");
@@ -462,10 +544,14 @@ function saveCart() {
         expiry: new Date().getTime() + (2 * 60 * 1000)
     };
 
-    localStorage.setItem("shoppingCart", JSON.stringify(cartData));
+    localStorage.setItem(
+        "shoppingCart",
+        JSON.stringify(cartData)
+    );
 }
 
 
+/* Load Cart from Local Storage */
 
 function loadCart() {
     let savedData = localStorage.getItem("shoppingCart");
@@ -481,9 +567,11 @@ function loadCart() {
                     "Welcome, " + cartData.username + "!";
             }
 
-            if (cart.length > 0) {
-                displayCart();
-            }
+            // Keep the cart hidden when the page first loads.
+            // Saved items appear when the user clicks View Cart.
+            document.getElementById("cartContainer").style.display =
+                "none";
+
         } else {
             localStorage.removeItem("shoppingCart");
             cart = [];
@@ -492,49 +580,38 @@ function loadCart() {
 }
 
 
-// Shopping cart data
-let shoppingCart = [];
+/* Open Cart */
 
-// Open cart
 function openCart() {
-    document.getElementById("cartContainer").style.display = "block";
-    renderCart();
+    displayCart();
 }
 
-// Close cart
+
+/* Close Cart */
+
 function closeCart() {
-    document.getElementById("cartContainer").style.display = "none";
-}
-
-// Continue shopping
-function continueShopping() {
-    closeCart();
-
-    const productSection = document.querySelector(".myRow");
-
-    if (productSection) {
-        productSection.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-    }
+    document.getElementById("cartContainer").style.display =
+        "none";
 }
 
 
+/* Continue Shopping */
+
 function continueShopping() {
-    // Hide the order confirmation page
-    document.getElementById("orderPlacedPage").style.display = "none";
+    document.getElementById("orderPlacedPage").style.display =
+        "none";
 
-    // Hide the payment page
-    document.getElementById("paymentPage").style.display = "none";
+    document.getElementById("paymentPage").style.display =
+        "none";
 
-    // Hide the cart
-    document.getElementById("cartContainer").style.display = "none";
+    document.getElementById("cartContainer").style.display =
+        "none";
 
-    // Show the home page
-    document.querySelector(".container").style.display = "block";
+    document.querySelector(".container").style.display =
+        "block";
 
-    // Scroll to the top
+    showHome();
+
     window.scrollTo({
         top: 0,
         behavior: "smooth"
@@ -542,6 +619,7 @@ function continueShopping() {
 }
 
 
+/* Load Cart When Page Loads */
 
 window.addEventListener("load", function () {
     loadCart();
