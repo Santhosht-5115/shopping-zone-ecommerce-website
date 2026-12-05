@@ -1,16 +1,21 @@
 # 🛒 Shopping Zone – E-Commerce Website
 
-Shopping Zone is a frontend-based e-commerce website designed to provide users with a simple and user-friendly online shopping experience. It showcases different product categories, including electronics, clothing, home appliances, and books.
+Shopping Zone is a frontend-based e-commerce website developed to provide users with a simple and user-friendly online shopping experience. It features multiple product categories, product listings, shopping cart management, and a demonstration checkout process.
+
+🌐 **Live Demo:** [Shopping Zone](https://santhosht-5115.github.io/shopping-zone-ecommerce-website/)
 
 ## 🚀 Features
 
 - Attractive and user-friendly homepage.
-- Multiple product categories.
-- Product listing and display.
-- Shopping cart interface.
-- Payment page interface.
-- Order placement page.
-- Product information stored in JSON.
+- Multiple product categories, including electronics, clothing, home appliances, books, and kidswear.
+- Dynamic product listing using JSON data.
+- Add products to the shopping cart.
+- Increase or decrease product quantities.
+- Remove products from the cart.
+- Automatic cart total calculation.
+- Shopping cart data stored using Local Storage.
+- Payment page with different payment method interfaces.
+- Order confirmation page.
 - Responsive and organized user interface.
 
 ## 🛠️ Technologies Used
@@ -19,18 +24,20 @@ Shopping Zone is a frontend-based e-commerce website designed to provide users w
 - CSS3
 - JavaScript
 - JSON
-- Bootstrap (if used in your implementation)
+- Bootstrap
 
 ## 📂 Project Structure
 
 ```text
 shopping-zone-ecommerce-website/
 │
+├── index.html              # Root entry point for GitHub Pages
+│
 ├── css/
 │   └── style.css
 │
 ├── html/
-│   └── index.html
+│   └── index.html          # Main website page
 │
 ├── images/
 │   └── Product images and website assets
@@ -72,9 +79,9 @@ shopping-zone-ecommerce-website/
 git clone https://github.com/Santhosht-5115/shopping-zone-ecommerce-website.git
 ```
 
-2. Open the project folder.
+2. Open the project folder in Visual Studio Code.
 
-3. Open `html/index.html` in your browser.
+3. Open `html/index.html` using the **Live Server** extension.
 
 4. Explore the Shopping Zone website.
 
